@@ -1,0 +1,84 @@
+# PRODIGY_AndroidDevelopment_02
+<!DOCTYPE html>
+<html>
+<head>
+ <title>To-Do List App</title>
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ background: #f4f4f4;
+ display: flex;
+ justify-content: center;
+ margin-top: 50px;
+ }
+ .container {
+ background: white;
+ padding: 20px;
+ border-radius: 10px;
+ width: 350px;
+ box-shadow: 0 0 10px rgba(0,0,0,0.2);
+ }
+ h2 {
+ text-align: center;
+ }
+ input {
+ width: 70%;
+ padding: 8px;
+ }
+ button {
+ padding: 8px;
+ margin-left: 5px;
+ cursor: pointer;
+ }
+ li {
+ margin-top: 10px;
+ }
+ .edit-btn {
+ background: orange;
+ border: none;
+ color: white;
+ }
+ .delete-btn {
+ background: red;
+ border: none;
+ color: white;
+ }
+ </style>
+</head>
+<body>
+<div class="container">
+ <h2>To-Do List</h2>
+ <input type="text" id="taskInput" placeholder="Enter task">
+ <button onclick="addTask()">Add</button>
+ <ul id="taskList"></ul>
+</div>
+<script>
+ function addTask() {
+ let taskInput = document.getElementById("taskInput");
+ let taskText = taskInput.value;
+ if(taskText === "") {
+ alert("Please enter a task");
+ return;
+ }
+ let li = document.createElement("li");
+ li.innerHTML = `
+ <span>${taskText}</span>
+ <button class="edit-btn" onclick="editTask(this)">Edit</button>
+ <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
+ `;
+ document.getElementById("taskList").appendChild(li);
+ taskInput.value = "";
+ }
+ function editTask(button) {
+ let span = button.parentElement.querySelector("span");
+ let newTask = prompt("Edit task:", span.innerText);
+ if(newTask !== null && newTask !== "") {
+ span.innerText = newTask;
+ }
+ }
+ function deleteTask(button) {
+ button.parentElement.remove();
+ }
+</script>
+</body>
+</html>
